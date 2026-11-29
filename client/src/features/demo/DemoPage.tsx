@@ -262,9 +262,7 @@ export function DemoPage() {
                             <small>{item.duration} minutos</small>
                           </span>
                           <strong>{money(item.price)}</strong>
-                          <span aria-hidden="true">
-                            {serviceId === item.id ? '✓' : '+'}
-                          </span>
+                          <span aria-hidden="true" className="demo-selection" />
                         </button>
                       ))}
                     </div>
@@ -292,9 +290,7 @@ export function DemoPage() {
                             {name}
                             <small>Profesional de ejemplo {index + 1}</small>
                           </span>
-                          <span aria-hidden="true">
-                            {professional === name ? '✓' : '+'}
-                          </span>
+                          <span aria-hidden="true" className="demo-selection" />
                         </button>
                       ))}
                     </div>
@@ -403,7 +399,7 @@ export function DemoPage() {
                       type="button"
                       onClick={book}
                     >
-                      Confirmar reserva de ejemplo
+                      Crear cita de ejemplo
                     </button>
                   )}
                 </div>

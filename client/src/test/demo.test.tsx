@@ -50,7 +50,7 @@ describe('isolated booking demo', () => {
     await user.click(screen.getByRole('button', { name: '09:00' }));
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
     await user.click(
-      screen.getByRole('button', { name: 'Confirmar reserva de ejemplo' }),
+      screen.getByRole('button', { name: 'Crear cita de ejemplo' }),
     );
     expect(screen.getByText('Tu cita ya tiene lugar.')).toBeVisible();
     await user.click(screen.getByRole('button', { name: 'Ver en la agenda' }));

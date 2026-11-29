@@ -3020,3 +3020,40 @@ summary:focus-visible {
     padding: var(--space-2xs) var(--space-xs);
   }
 }
+
+.demo-selection {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-muted);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.demo-option[aria-pressed='true'] .demo-selection::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--color-field);
+  border-radius: 50%;
+}
+@media (max-width: 640px) {
+  .digital-discovery .home-search {
+    align-items: stretch;
+    width: 100%;
+    grid-column: 1;
+  }
+  .digital-discovery .home-search .field {
+    width: 100%;
+    min-width: 0;
+  }
+  .demo-booking {
+    grid-row: 1;
+  }
+  .demo-context {
+    grid-row: 2;
+  }
+  .demo-action-row .button {
+    white-space: nowrap;
+  }
+}
