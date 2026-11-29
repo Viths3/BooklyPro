@@ -52,7 +52,9 @@ export function ServiceSelector({
           onClick={() => onSelect(item.id)}
         >
           <strong data-no-translate>{item.name}</strong>
-          {item.description && <span data-no-translate>{item.description}</span>}
+          {item.description && (
+            <span data-no-translate>{item.description}</span>
+          )}
           <span className="booking-option-meta">
             {item.durationMinutes} min · {item.price} {currency}
           </span>

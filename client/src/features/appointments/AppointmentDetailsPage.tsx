@@ -176,7 +176,10 @@ function AppointmentDetails({
         </div>
         <div>
           <dt>Notas</dt>
-          <dd className="appointment-notes" data-no-translate={appointment.notes ? '' : undefined}>
+          <dd
+            className="appointment-notes"
+            data-no-translate={appointment.notes ? '' : undefined}
+          >
             {appointment.notes || 'Sin notas.'}
           </dd>
         </div>

@@ -11,9 +11,10 @@ import {
   type DemoStatus,
 } from './model';
 const money = (value: number) =>
-  new Intl.NumberFormat(getLocale(), { style: 'currency', currency: 'USD' }).format(
-    value,
-  );
+  new Intl.NumberFormat(getLocale(), {
+    style: 'currency',
+    currency: 'USD',
+  }).format(value);
 function initialAppointments(): DemoAppointment[] {
   return [
     {
@@ -71,21 +72,22 @@ export function DemoPage() {
   const currentCreated = created
     ? appointments.find((a) => a.id === created.id)
     : undefined;
-  const message = currentCreated && language === 'en'
-    ? `Hello. Your example appointment for ${translateText(serviceName(currentCreated.serviceId))} with ${currentCreated.professional} is ${translateText(currentCreated.status)}. Date: ${currentCreated.date}. Time: ${currentCreated.time}. This message belongs to a demonstration.`
-    : currentCreated
-    ? 'Hola. Tu cita de ejemplo para ' +
-      serviceName(currentCreated.serviceId) +
-      ' con ' +
-      currentCreated.professional +
-      ' está ' +
-      currentCreated.status.toLowerCase() +
-      '. Fecha: ' +
-      currentCreated.date +
-      '. Hora: ' +
-      currentCreated.time +
-      '. Este mensaje pertenece a una demostración.'
-    : '';
+  const message =
+    currentCreated && language === 'en'
+      ? `Hello. Your example appointment for ${translateText(serviceName(currentCreated.serviceId))} with ${currentCreated.professional} is ${translateText(currentCreated.status)}. Date: ${currentCreated.date}. Time: ${currentCreated.time}. This message belongs to a demonstration.`
+      : currentCreated
+        ? 'Hola. Tu cita de ejemplo para ' +
+          serviceName(currentCreated.serviceId) +
+          ' con ' +
+          currentCreated.professional +
+          ' está ' +
+          currentCreated.status.toLowerCase() +
+          '. Fecha: ' +
+          currentCreated.date +
+          '. Hora: ' +
+          currentCreated.time +
+          '. Este mensaje pertenece a una demostración.'
+        : '';
   function changeMode(view: string) {
     setParams({ view });
     setNotice('');

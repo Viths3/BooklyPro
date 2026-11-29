@@ -131,7 +131,9 @@ export function BusinessDetailsPage() {
               <Card key={service.id} className="service-card">
                 <div>
                   <h3 data-no-translate>{service.name}</h3>
-                  {service.description && <p data-no-translate>{service.description}</p>}
+                  {service.description && (
+                    <p data-no-translate>{service.description}</p>
+                  )}
                   <span className="badge">{service.durationMinutes} min</span>
                 </div>
                 <strong className="service-price">
@@ -211,10 +213,12 @@ export function BusinessDetailsPage() {
                         {'☆'.repeat(5 - review.rating)}
                       </span>
                     </div>
-                    {review.comment && <p data-no-translate>{review.comment}</p>}
+                    {review.comment && (
+                      <p data-no-translate>{review.comment}</p>
+                    )}
                     <time dateTime={review.createdAt}>
                       {new Intl.DateTimeFormat(getLocale(), {
-    hourCycle: 'h23',
+                        hourCycle: 'h23',
                         dateStyle: 'medium',
                       }).format(new Date(review.createdAt))}
                     </time>
