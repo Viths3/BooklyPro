@@ -1,3 +1,4 @@
+import { DemoPage } from './features/demo/DemoPage';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { PublicLayout } from './layouts/PublicLayout';
@@ -30,6 +31,7 @@ export function App() {
     <Routes>
       <Route element={<PublicLayout />}>
         <Route index element={<HomePage />} />
+        <Route path="demo" element={<DemoPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
         <Route path="businesses" element={<BusinessesPage />} />

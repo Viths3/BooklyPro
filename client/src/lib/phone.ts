@@ -3,8 +3,8 @@ import {
   getCountryCallingCode,
   parsePhoneNumberFromString,
   type CountryCode,
-} from 'libphonenumber-js/min';
-export type { CountryCode } from 'libphonenumber-js/min';
+} from 'libphonenumber-js/min/es6';
+export type { CountryCode } from 'libphonenumber-js/min/es6';
 const names = new Intl.DisplayNames(['es'], { type: 'region' });
 export const countries = getCountries()
   .map((code) => ({
