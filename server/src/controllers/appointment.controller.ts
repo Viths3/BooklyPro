@@ -8,6 +8,7 @@ import {
   type CreateAppointmentInput,
   updateAppointmentStatusSchema,
 } from '../schemas/appointment.schema.js';
+import { availabilityQuerySchema } from '../schemas/availability.schema.js';
 import { AppError } from '../utils/app-error.js';
 function userId(req: Request) {
   if (!req.authUser) throw new AppError(401, 'Authentication required');
@@ -55,5 +56,29 @@ export function createAppointmentController(service: AppointmentService) {
     const { status } = updateAppointmentStatusSchema.parse(req.body);
     res.json({ data: await service.updateStatus(id, userId(req), status) });
   };
-  return { create, me, business, get, cancel, status };
+  const joinWaitlist: RequestHandler = async (req, res) => {
+    const data = await service.joinWaitlist(
+      userId(req),
+      availabilityQuerySchema.parse(req.body),
+    );
+    res.status(201).json({ data });
+  };
+  const listWaitlist: RequestHandler = async (req, res) => {
+    res.json({ data: await service.listWaitlist(userId(req)) });
+  };
+  const claimWaitlist: RequestHandler = async (req, res) => {
+    const { id } = appointmentIdParamSchema.parse(req.params);
+    res.json({ data: await service.claimWaitlist(id, userId(req)) });
+  };
+  return {
+    create,
+    me,
+    business,
+    get,
+    cancel,
+    status,
+    joinWaitlist,
+    listWaitlist,
+    claimWaitlist,
+  };
 }

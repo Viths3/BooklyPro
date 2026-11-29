@@ -28,6 +28,9 @@ export function createAppointmentRouter(
     controller.create,
   );
   router.get('/appointments/me', controller.me);
+  router.post('/appointments/waitlist', controller.joinWaitlist);
+  router.get('/appointments/waitlist', controller.listWaitlist);
+  router.post('/appointments/waitlist/:id/claim', controller.claimWaitlist);
   router.get('/appointments/:id', controller.get);
   router.patch(
     '/appointments/:id/cancel',

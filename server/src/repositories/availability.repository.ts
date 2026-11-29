@@ -1,6 +1,9 @@
 import { Prisma, type PrismaClient } from '../generated/prisma/client.js';
 import type { DayOfWeek } from '../generated/prisma/enums.js';
-export function createAvailabilityReader(tx: Prisma.TransactionClient) {
+export function createAvailabilityReader(
+  tx: Prisma.TransactionClient,
+  exceptOfferId?: string,
+) {
   return {
     business: (id: string, dayOfWeek: DayOfWeek) =>
       tx.business.findUnique({
@@ -37,17 +40,33 @@ export function createAvailabilityReader(tx: Prisma.TransactionClient) {
           },
         },
       }),
-    appointments: (employeeId: string, start: Date, end: Date) =>
-      tx.appointment.findMany({
-        where: {
-          employeeId,
-          status: { in: ['PENDING', 'CONFIRMED'] },
-          startTime: { lt: end },
-          endTime: { gt: start },
-        },
-        select: { startTime: true, endTime: true },
-        orderBy: { startTime: 'asc' },
-      }),
+    appointments: async (employeeId: string, start: Date, end: Date) => {
+      const interval = { startTime: { lt: end }, endTime: { gt: start } };
+      const times = { startTime: true, endTime: true } as const;
+      const [bookings, offers] = await Promise.all([
+        tx.appointment.findMany({
+          where: {
+            employeeId,
+            status: { in: ['PENDING', 'CONFIRMED'] },
+            ...interval,
+          },
+          select: times,
+        }),
+        tx.waitlistEntry.findMany({
+          where: {
+            ...(exceptOfferId ? { id: { not: exceptOfferId } } : {}),
+            employeeId,
+            status: 'OFFERED',
+            source: interval,
+          },
+          select: { source: { select: times } },
+        }),
+      ]);
+      return [
+        ...bookings,
+        ...offers.flatMap(({ source }) => (source ? [source] : [])),
+      ];
+    },
   };
 }
 export class AvailabilityRepository {
