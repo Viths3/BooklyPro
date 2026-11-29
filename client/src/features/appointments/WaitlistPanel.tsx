@@ -25,7 +25,7 @@ const labels = {
   CLAIMED: 'Cupo reservado',
 };
 
-export function WaitlistPanel() {
+export function WaitlistPanel({ now }: { now: number }) {
   const { session, user } = useAuth();
   const cache = useQueryClient();
   const queryKey = ['waitlist', user?.id];
@@ -61,7 +61,7 @@ export function WaitlistPanel() {
           const offered =
             entry.status === 'OFFERED' &&
             entry.expiresAt &&
-            Date.parse(entry.expiresAt) > Date.now();
+            Date.parse(entry.expiresAt) > now;
           return (
             <li key={entry.id}>
               <strong data-no-translate>{entry.business.name}</strong>{' '}

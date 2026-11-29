@@ -135,7 +135,7 @@ export class AppointmentService {
             );
           const { businessId, employeeId, serviceId, date } = offer;
           const evaluated = await this.availability.evaluate(
-            context.availability,
+            context.availabilityForOffer(offer.id),
             { businessId, employeeId, serviceId, date },
           );
           const slot = evaluated.data.slots.find(

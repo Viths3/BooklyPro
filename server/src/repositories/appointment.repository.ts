@@ -47,6 +47,7 @@ export class AppointmentRepository {
     businessId: string,
     action: (context: {
       availability: AvailabilityReader;
+      availabilityForOffer(offerId: string): AvailabilityReader;
       tx: Prisma.TransactionClient;
       create(
         data: NewAppointment,
@@ -61,8 +62,21 @@ export class AppointmentRepository {
         return action({
           tx,
           availability: createAvailabilityReader(tx),
+          availabilityForOffer: (offerId) =>
+            createAvailabilityReader(tx, offerId),
           create: async (data, exceptOfferId) => {
-            if (await activeOffer(tx, data, undefined, exceptOfferId))
+            if (
+              await activeOffer(
+                tx,
+                {
+                  employeeId: data.employeeId,
+                  startTime: new Date(data.startTime),
+                  endTime: new Date(data.endTime),
+                },
+                undefined,
+                exceptOfferId,
+              )
+            )
               throw slotUnavailable();
             return tx.appointment.create({
               data: { ...data, status: 'PENDING' },

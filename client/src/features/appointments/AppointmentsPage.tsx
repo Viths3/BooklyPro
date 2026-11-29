@@ -41,7 +41,7 @@ export function AppointmentsPage() {
     <>
       <p className="eyebrow">TU AGENDA</p>
       <h1>Mis citas</h1>
-      <WaitlistPanel />
+      <WaitlistPanel now={now} />
       <div className="field appointment-filter">
         <label htmlFor="appointment-status">Filtrar por estado</label>
         <select
