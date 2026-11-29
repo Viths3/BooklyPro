@@ -149,15 +149,17 @@ export function DemoPage() {
             type="button"
             aria-pressed={mode === 'reserva'}
             onClick={() => changeMode('reserva')}
+            aria-label="Reservar como cliente"
           >
-            Reservar como cliente
+            Reservar
           </button>
           <button
             type="button"
             aria-pressed={mode === 'agenda'}
             onClick={() => changeMode('agenda')}
+            aria-label="Agenda del negocio"
           >
-            Agenda del negocio
+            Ver agenda
           </button>
         </nav>
         <p>Sin registro. Datos de ejemplo.</p>
@@ -535,7 +537,7 @@ export function DemoPage() {
           el catálogo.
         </p>
         <Link className="text-link" to="/businesses">
-          Explorar negocios reales
+          Explorar catálogo de negocios
         </Link>
         <a
           className="text-link"

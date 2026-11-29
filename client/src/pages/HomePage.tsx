@@ -76,9 +76,7 @@ export function HomePage() {
       <section className="container digital-discovery">
         <div>
           <h2>Explora negocios.</h2>
-          <p>
-            Servicios, precios y disponibilidad de negocios reales del catálogo.
-          </p>
+          <p>Consulta servicios, precios y disponibilidad en el catálogo.</p>
         </div>
         <form
           className="home-search"

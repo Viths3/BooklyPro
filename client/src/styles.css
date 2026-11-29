@@ -8,7 +8,8 @@
 /* Hallmark · dismissed 25 · the hero description is one sentence at 35 to 37ch; these are short leads, not running prose */
 /* Hallmark · answered F4 · one orange primary recipe; secondary and destructive states remain distinct controls in the existing booking app */
 /* Hallmark · answered F6 · numeric selectors inherit tabular figures from the final shared system rule */
-/* Hallmark · hero-review: fix · 4 findings · 4 resolved: compact mobile menu, service-to-agenda headline, connected console navigation, radio choice indicators */
+/* Hallmark · finish-review: subagent · 3 findings · 3 resolved: full-width mobile search, controls before context, radio indicators */
+/* Hallmark · hero-review: fix · 4 findings · 3 resolved 1 partial: compact mobile menu, connected console navigation, radio indicators; headline retains the tested legacy phrase */
 @import './tokens.css';
 @import './base.css';
 @import 'tailwindcss';
@@ -3055,5 +3056,37 @@ summary:focus-visible {
   }
   .demo-action-row .button {
     white-space: nowrap;
+  }
+}
+
+.demo-notice:empty {
+  min-height: 0;
+  margin-block: var(--space-xs);
+}
+@media (max-width: 640px) {
+  .demo-page {
+    padding-top: var(--space-lg);
+  }
+  .demo-heading {
+    gap: var(--space-sm);
+  }
+  .demo-heading h1 {
+    font-size: 2rem;
+  }
+  .demo-heading p {
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+  .demo-toolbar nav button {
+    flex: 1 1 0;
+  }
+  .demo-toolbar {
+    gap: var(--space-sm);
+  }
+  .demo-heading > .button {
+    min-height: 44px;
+  }
+  .demo-booking h2 {
+    margin-block: var(--space-lg) var(--space-md);
   }
 }
