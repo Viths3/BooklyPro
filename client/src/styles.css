@@ -2,6 +2,9 @@
  * paper: oklch(97% .012 240) · accent: oklch(78% .175 60) · display: Oxanium · body: Figtree · hero: split working service picker · nav: brand and destinations · footer: product links · imagery: working product · signature: service choice opens the matching demo booking
  * axes: light/geometric-sans/chromatic-orange · posture: full palette, blue field orange signal ice paper · contrast: checked in render · fold: checked in render · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, removed generic metric bands and kept the booking picker as the visual */
+/* Hallmark · waive 77 · two compact utility sections retain catalogue search and booking instructions · BooklyPro keeps these actions near the demo instead of inflating functional content into empty marketing screens */
+/* Hallmark · answered F15 · legacy auth forms retain their narrower shell; all public sections use the same 1280px container */
+/* Hallmark · answered F19 · existing app controls retain 500 and 600 for hierarchy; new display and demo primarily use 400 and 700 */
 /* Hallmark · dismissed 25 · the hero description is one sentence at 35 to 37ch; these are short leads, not running prose */
 /* Hallmark · answered F4 · one orange primary recipe; secondary and destructive states remain distinct controls in the existing booking app */
 /* Hallmark · answered F6 · numeric selectors inherit tabular figures from the final shared system rule */
@@ -2979,5 +2982,41 @@ summary:focus-visible {
   }
   .picker-top {
     font-size: 12px;
+  }
+}
+
+.digital-picker :focus-visible {
+  outline-color: var(--color-focus);
+}
+.picker-services button,
+.demo-option,
+.demo-option[aria-pressed='true'] {
+  min-height: 52px;
+  padding: var(--space-2xs) var(--space-md);
+  font-size: var(--text-md);
+  line-height: 1.2;
+}
+.picker-services small,
+.demo-option small {
+  font-size: var(--text-xs);
+  line-height: 1.2;
+}
+.digital-picker h2 {
+  font-size: clamp(1.7rem, 3vw, 3rem);
+}
+.demo-toolbar nav button {
+  white-space: nowrap;
+}
+.demo-toolbar nav {
+  gap: var(--space-xs);
+}
+@media (max-width: 640px) {
+  .demo-toolbar nav button {
+    flex: 1 1 100%;
+  }
+  .picker-services button,
+  .demo-option,
+  .demo-option[aria-pressed='true'] {
+    padding: var(--space-2xs) var(--space-xs);
   }
 }

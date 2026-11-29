@@ -11,7 +11,7 @@ export function HomePage() {
         <div className="container digital-hero-grid">
           <div className="digital-intro">
             <h1>
-              Elige servicio.
+              Encuentra tu lugar.
               <br />
               Conecta tu día.
             </h1>
@@ -75,7 +75,7 @@ export function HomePage() {
       </section>
       <section className="container digital-discovery">
         <div>
-          <h2>Encuentra tu lugar.</h2>
+          <h2>Explora negocios.</h2>
           <p>
             Servicios, precios y disponibilidad de negocios reales del catálogo.
           </p>
