@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../features/auth/AuthProvider';
 export function Brand() {
@@ -14,6 +15,7 @@ export function Brand() {
 }
 export function PublicLayout() {
   const { user } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <>
       <a className="skip-link" href="#content">
@@ -22,11 +24,26 @@ export function PublicLayout() {
       <header className="site-header">
         <div className="container header-inner">
           <Brand />
-          <nav aria-label="Navegación principal">
+          <button
+            type="button"
+            className="public-menu-toggle"
+            aria-controls="public-navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((value) => !value)}
+          >
+            Menú
+          </button>
+          <nav
+            id="public-navigation"
+            className={menuOpen ? 'mobile-open' : ''}
+            onClick={() => setMenuOpen(false)}
+            aria-label="Navegación principal"
+          >
+            <NavLink to="/demo">Probar demo</NavLink>
             <NavLink to="/businesses">Explorar negocios</NavLink>
             {user ? (
               <Link className="button button-primary" to="/dashboard">
-                Mi espacio <span aria-hidden="true">↗</span>
+                Mi espacio
               </Link>
             ) : (
               <>
@@ -34,7 +51,7 @@ export function PublicLayout() {
                   Iniciar sesión
                 </NavLink>
                 <Link className="button button-primary" to="/register">
-                  Crear cuenta <span aria-hidden="true">↗</span>
+                  Crear cuenta
                 </Link>
               </>
             )}
@@ -48,9 +65,7 @@ export function PublicLayout() {
         <div className="container footer-inner">
           <Brand />
           <p>Reservas y gestión de negocios.</p>
-          <Link to="/businesses">
-            Explorar el catálogo <span aria-hidden="true">→</span>
-          </Link>
+          <Link to="/businesses">Explorar el catálogo</Link>
         </div>
         <div className="container footer-bottom">
           © {new Date().getFullYear()} BooklyPro

@@ -315,3 +315,9 @@ entorno. La API de producción documentada es https://booklypro-back.up.railway.
 la aplicación sigue obteniendo su URL exclusivamente de VITE_API_URL.
 Esta rama incluye la pasada de UI/UX pendiente para reutilizar sus componentes;
 ambas deben revisarse antes de integrarlas en develop/main.
+
+## Demo comercial sin registro
+
+La ruta `/demo` permite probar una reserva y gestionarla en una agenda con datos ficticios. Usa React en memoria: no crea usuarios, no llama a las APIs de reservas y se reinicia al recargar. Incluye validación de solapamientos, disponibilidad según duración/profesional, confirmación y cancelación. El mensaje de WhatsApp se prepara, pero requiere elegir destinatario y enviar manualmente.
+
+Diseño y tipografías: `../design.md`. Pruebas: `src/test/demo.test.tsx`.
