@@ -174,7 +174,10 @@ function WeekForm({
               </p>
             )}
             <label>
-              {employee ? 'Inicio' : 'Apertura'} {dayLabels[i]}
+              <span data-i18n-en={employee ? 'Start' : 'Opening'}>
+                {employee ? 'Inicio' : 'Apertura'}
+              </span>{' '}
+              {dayLabels[i]}
               <input
                 type="time"
                 readOnly={!current[i]?.active}

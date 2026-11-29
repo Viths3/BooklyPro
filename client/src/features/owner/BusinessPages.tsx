@@ -113,7 +113,7 @@ export function BusinessList() {
           {query.data.map((b) => (
             <Card key={b.id}>
               <ActiveState active={b.active} />
-              <h2>{b.name}</h2>
+              <h2 data-no-translate>{b.name}</h2>
               <p>{b.address || 'Sin dirección'}</p>
               <Link
                 className="button button-secondary"
@@ -148,7 +148,7 @@ export function OwnerBusinessLayout() {
   return (
     <section>
       <Link to="/dashboard/businesses">← Mis negocios</Link>
-      <h1>{business.name}</h1>
+      <h1 data-no-translate>{business.name}</h1>
       <ActiveState active={business.active} />
       {!business.active && (
         <p role="status">

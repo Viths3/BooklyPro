@@ -178,7 +178,7 @@ function Catalog({
                   <p>
                     {item.price} {b.currency} · {item.durationMinutes} minutos
                   </p>
-                  <p>{item.description}</p>
+                  <p data-no-translate>{item.description}</p>
                 </>
               ) : (
                 <>
