@@ -2,6 +2,17 @@
 // Local ES/EN translations. No external translation service or user-input transmission.
 window.NomadLocaleConfig = {
   dictionary: {
+    'Unirme a la lista de espera': 'Join the waitlist',
+    'Revisa tus ofertas en Mis citas.':
+      'Check My appointments for your offers.',
+    'Lista de espera': 'Waitlist',
+    'En espera': 'Waiting',
+    'Cupo disponible': 'Slot available',
+    'Oferta vencida': 'Offer expired',
+    'Cupo reservado': 'Slot booked',
+    'Horario ofrecido': 'Offered time',
+    'Confirma antes de': 'Confirm before',
+    'Confirmar cupo': 'Confirm slot',
     'Encuentra tu lugar.': 'Find your place.',
     'Conecta tu día.': 'Connect your day.',
     'Elige servicio, profesional y horario. Tu agenda también evoluciona.':

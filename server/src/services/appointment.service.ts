@@ -2,6 +2,7 @@ import type {
   AppointmentRepository,
   AppointmentRecord,
 } from '../repositories/appointment.repository.js';
+import type { AvailabilityQuery } from '../schemas/availability.schema.js';
 import type { AvailabilityService } from './availability.service.js';
 import type {
   CreateAppointmentInput,
@@ -81,6 +82,93 @@ export class AppointmentService {
               priceAtBooking: evaluated.price,
             }),
           );
+        },
+      );
+    } catch (error) {
+      mapAppointmentWriteError(error);
+    }
+  }
+  async joinWaitlist(customerId: string, query: AvailabilityQuery) {
+    return this.repository.withCreationLock(
+      query.businessId,
+      async ({ tx, availability }) => {
+        await this.availability.evaluate(availability, query);
+        const key = { customerId, ...query };
+        return tx.waitlistEntry.upsert({
+          where: { customerId_businessId_employeeId_serviceId_date: key },
+          create: key,
+          update: {},
+          select: { id: true, status: true },
+        });
+      },
+    );
+  }
+  listWaitlist(customerId: string) {
+    return this.repository.listWaitlist(customerId);
+  }
+  async claimWaitlist(id: string, customerId: string) {
+    const entry = await this.repository.findWaitlistEntry(id, customerId);
+    if (!entry) throw new AppError(404, 'Waitlist entry not found');
+    try {
+      return await this.repository.withCreationLock(
+        entry.businessId,
+        async (context) => {
+          const offer = await context.tx.waitlistEntry.findUniqueOrThrow({
+            where: { id },
+            include: { source: true },
+          });
+          if (offer.customerId !== customerId)
+            throw new AppError(404, 'Waitlist entry not found');
+          if (offer.status === 'CLAIMED' && offer.bookingId)
+            return { id: offer.bookingId };
+          const source = offer.source;
+          if (
+            offer.status !== 'OFFERED' ||
+            !offer.expiresAt ||
+            offer.expiresAt <= new Date() ||
+            !source
+          )
+            throw new AppError(
+              409,
+              'This waitlist offer is no longer available',
+              'WAITLIST_OFFER_UNAVAILABLE',
+            );
+          const { businessId, employeeId, serviceId, date } = offer;
+          const evaluated = await this.availability.evaluate(
+            context.availability,
+            { businessId, employeeId, serviceId, date },
+          );
+          const slot = evaluated.data.slots.find(
+            (candidate) =>
+              localTimeToInstant(
+                date,
+                timeToMinutes(candidate.startTime),
+                evaluated.timeZone,
+              ).getTime() === source.startTime.getTime() &&
+              localTimeToInstant(
+                date,
+                timeToMinutes(candidate.endTime),
+                evaluated.timeZone,
+              ).getTime() === source.endTime.getTime(),
+          );
+          if (!slot || offer.expiresAt <= new Date()) throw slotUnavailable();
+          const booking = await context.create(
+            {
+              customerId,
+              businessId,
+              employeeId,
+              serviceId,
+              startTime: source.startTime,
+              endTime: source.endTime,
+              priceAtBooking: evaluated.price,
+            },
+            offer.id,
+          );
+          await context.tx.waitlistEntry.update({
+            where: { id },
+            data: { status: 'CLAIMED', bookingId: booking.id },
+          });
+          return { id: booking.id };
         },
       );
     } catch (error) {

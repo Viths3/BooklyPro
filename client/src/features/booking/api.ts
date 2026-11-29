@@ -67,6 +67,12 @@ export const bookingApi = {
       }),
     ).data;
   },
+  async joinWaitlist(session: SessionManager, input: AvailabilityInput) {
+    return session.request('/api/appointments/waitlist', {
+      method: 'POST',
+      body: input,
+    });
+  },
   async create(session: SessionManager, input: AppointmentInput) {
     return appointmentSchema.parse(
       await session.request('/api/appointments', {

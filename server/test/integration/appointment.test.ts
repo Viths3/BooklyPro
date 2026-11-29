@@ -40,11 +40,12 @@ if (
   );
 }
 const auth = new AuthService(new AuthRepository(prisma));
+const appointments = new AppointmentRepository(prisma);
 const app = createApp(checkDatabase, {
   auth: createAuthRouter(auth),
   appointments: createAppointmentRouter(
     new AppointmentService(
-      new AppointmentRepository(prisma),
+      appointments,
       new AvailabilityService(
         new AvailabilityRepository(prisma),
         15,
@@ -240,6 +241,7 @@ before(async () => {
 });
 beforeEach(async () => {
   now = new Date('2030-01-06T12:00:00Z');
+  await prisma.waitlistEntry.deleteMany();
   await prisma.appointment.deleteMany();
   await prisma.business.update({
     where: { id: businessId },
@@ -899,5 +901,94 @@ test('inactive business retains customer and owner access to historical appointm
       })
     ).status,
     200,
+  );
+});
+
+test('waitlist expires in order and concurrent confirmation creates one booking', async () => {
+  const second = await account('waitlist-' + randomUUID() + '@example.test');
+  const endpoint = '/api/appointments/waitlist';
+  const selection = { businessId, employeeId, serviceId, date };
+  const firstJoin = await request(
+    endpoint,
+    'POST',
+    stranger.accessToken,
+    selection,
+  );
+  assert.equal(firstJoin.status, 201);
+  const first = idSchema.parse(await firstJoin.json()).data.id;
+  const duplicate = await request(
+    endpoint,
+    'POST',
+    stranger.accessToken,
+    selection,
+  );
+  assert.equal(idSchema.parse(await duplicate.json()).data.id, first);
+  const secondJoin = await request(
+    endpoint,
+    'POST',
+    second.accessToken,
+    selection,
+  );
+  assert.equal(secondJoin.status, 201);
+  const next = idSchema.parse(await secondJoin.json()).data.id;
+  const created = await request(
+    '/api/appointments',
+    'POST',
+    customer.accessToken,
+    input(),
+  );
+  assert.equal(created.status, 201);
+  const id = idSchema.parse(await created.json()).data.id;
+  const cancelled = await request(
+    path(id) + '/cancel',
+    'PATCH',
+    customer.accessToken,
+  );
+  assert.equal(cancelled.status, 200);
+  assert.equal(
+    (await prisma.waitlistEntry.findUniqueOrThrow({ where: { id: first } }))
+      .status,
+    'OFFERED',
+  );
+  const blocked = await request(
+    '/api/appointments',
+    'POST',
+    customer.accessToken,
+    input(),
+  );
+  assert.equal(blocked.status, 409);
+  const claimPath = (entry: string) => endpoint + '/' + entry + '/claim';
+  assert.equal(
+    (await request(claimPath(first), 'POST', customer.accessToken)).status,
+    404,
+  );
+  await prisma.waitlistEntry.update({
+    where: { id: first },
+    data: { expiresAt: new Date(0) },
+  });
+  await appointments.advanceExpiredOffers();
+  assert.equal(
+    (await request(claimPath(first), 'POST', stranger.accessToken)).status,
+    409,
+  );
+  const claims = await Promise.all([
+    request(claimPath(next), 'POST', second.accessToken),
+    request(claimPath(next), 'POST', second.accessToken),
+  ]);
+  assert.deepEqual(
+    claims.map((response) => response.status),
+    [200, 200],
+  );
+  const [a, b] = await Promise.all(
+    claims.map(
+      async (response) => idSchema.parse(await response.json()).data.id,
+    ),
+  );
+  assert.equal(a, b);
+  assert.equal(
+    await prisma.appointment.count({
+      where: { employeeId, status: 'PENDING' },
+    }),
+    1,
   );
 });
