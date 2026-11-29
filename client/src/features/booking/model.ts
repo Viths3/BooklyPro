@@ -1,3 +1,4 @@
+import { getLocale } from '../../lib/locale';
 import { z } from 'zod';
 
 export const selectionSchema = z.object({
@@ -54,7 +55,8 @@ export function validDate(date: string, timeZone: string) {
 }
 export function dateLabel(date: string) {
   // A date-only label is a calendar value, not an instant in the browser timezone.
-  return new Intl.DateTimeFormat('es', {
+  return new Intl.DateTimeFormat(getLocale(), {
+    hourCycle: 'h23',
     timeZone: 'UTC',
     dateStyle: 'long',
   }).format(new Date(`${date}T12:00:00Z`));

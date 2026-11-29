@@ -100,7 +100,7 @@ export function BusinessesPage() {
                   <div className="business-card-body">
                     <p className="eyebrow">DESCUBRE ESTE LUGAR</p>
                     <h2>
-                      <Link to={`/businesses/${business.id}`}>
+                      <Link to={`/businesses/${business.id}`} data-no-translate>
                         {business.name}
                       </Link>
                     </h2>
