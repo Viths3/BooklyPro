@@ -1,3 +1,4 @@
+import { getLocale } from '../../lib/locale';
 import { z } from 'zod';
 import type { SessionManager } from '../auth/session';
 export const statuses = [
@@ -106,7 +107,8 @@ export function appointmentDate(
   timeZone: string,
   kind: 'date' | 'time',
 ) {
-  return new Intl.DateTimeFormat('es', {
+  return new Intl.DateTimeFormat(getLocale(), {
+    hourCycle: 'h23',
     timeZone,
     ...(kind === 'date'
       ? { dateStyle: 'medium' as const }

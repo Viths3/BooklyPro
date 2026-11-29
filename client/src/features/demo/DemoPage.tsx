@@ -1,3 +1,5 @@
+import { useLanguage, translateText } from '../../lib/locale';
+import { getLocale } from '../../lib/locale';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
@@ -9,7 +11,7 @@ import {
   type DemoStatus,
 } from './model';
 const money = (value: number) =>
-  new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' }).format(
+  new Intl.NumberFormat(getLocale(), { style: 'currency', currency: 'USD' }).format(
     value,
   );
 function initialAppointments(): DemoAppointment[] {
@@ -37,6 +39,7 @@ function initialAppointments(): DemoAppointment[] {
   ];
 }
 export function DemoPage() {
+  const language = useLanguage();
   const [params, setParams] = useSearchParams();
   const mode = params.get('view') === 'agenda' ? 'agenda' : 'reserva';
   const [appointments, setAppointments] = useState(initialAppointments);
@@ -68,7 +71,9 @@ export function DemoPage() {
   const currentCreated = created
     ? appointments.find((a) => a.id === created.id)
     : undefined;
-  const message = currentCreated
+  const message = currentCreated && language === 'en'
+    ? `Hello. Your example appointment for ${translateText(serviceName(currentCreated.serviceId))} with ${currentCreated.professional} is ${translateText(currentCreated.status)}. Date: ${currentCreated.date}. Time: ${currentCreated.time}. This message belongs to a demonstration.`
+    : currentCreated
     ? 'Hola. Tu cita de ejemplo para ' +
       serviceName(currentCreated.serviceId) +
       ' con ' +

@@ -140,11 +140,11 @@ function AppointmentDetails({
         )}
         <div>
           <dt>Negocio</dt>
-          <dd>{business.name}</dd>
+          <dd data-no-translate>{business.name}</dd>
         </div>
         <div>
           <dt>Servicio</dt>
-          <dd>{service.name}</dd>
+          <dd data-no-translate>{service.name}</dd>
         </div>
         <div>
           <dt>Profesional</dt>
@@ -159,7 +159,7 @@ function AppointmentDetails({
           </dd>
         </div>
         <div>
-          <dt>Inicio</dt>
+          <dt data-i18n-en="Start">Inicio</dt>
           <dd>
             {appointmentDate(appointment.startTime, business.timeZone, 'time')}
           </dd>
@@ -176,7 +176,7 @@ function AppointmentDetails({
         </div>
         <div>
           <dt>Notas</dt>
-          <dd className="appointment-notes">
+          <dd className="appointment-notes" data-no-translate={appointment.notes ? '' : undefined}>
             {appointment.notes || 'Sin notas.'}
           </dd>
         </div>

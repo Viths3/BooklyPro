@@ -1,3 +1,4 @@
+import { useLanguage } from './lib/locale';
 import { DemoPage } from './features/demo/DemoPage';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
@@ -22,6 +23,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 import { BookingPage } from './features/booking/BookingPage';
 export function App() {
+  useLanguage();
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);

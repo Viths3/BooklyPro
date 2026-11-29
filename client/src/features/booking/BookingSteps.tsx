@@ -1,3 +1,4 @@
+import { getLocale } from '../../lib/locale';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -50,8 +51,8 @@ export function ServiceSelector({
           aria-pressed={selected === item.id}
           onClick={() => onSelect(item.id)}
         >
-          <strong>{item.name}</strong>
-          {item.description && <span>{item.description}</span>}
+          <strong data-no-translate>{item.name}</strong>
+          {item.description && <span data-no-translate>{item.description}</span>}
           <span className="booking-option-meta">
             {item.durationMinutes} min · {item.price} {currency}
           </span>
@@ -155,11 +156,11 @@ export function BookingSummary({
       <dl className="booking-summary">
         <div>
           <dt>Negocio</dt>
-          <dd>{business.name}</dd>
+          <dd data-no-translate>{business.name}</dd>
         </div>
         <div>
           <dt>Servicio</dt>
-          <dd>{service.name}</dd>
+          <dd data-no-translate>{service.name}</dd>
         </div>
         <div>
           <dt>Profesional</dt>
@@ -233,7 +234,8 @@ export function BookingSuccess({
   currency: string;
 }) {
   const instant = new Date(appointment.startTime);
-  const format = new Intl.DateTimeFormat('es', {
+  const format = new Intl.DateTimeFormat(getLocale(), {
+    hourCycle: 'h23',
     timeZone: appointment.business.timeZone,
     dateStyle: 'long',
     timeStyle: 'short',

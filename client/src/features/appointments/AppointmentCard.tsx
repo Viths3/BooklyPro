@@ -10,7 +10,7 @@ export function AppointmentCard({ appointment }: { appointment: Appointment }) {
   return (
     <Card className="appointment-card">
       <AppointmentStatusBadge status={appointment.status} />
-      <h3>{business.name}</h3>
+      <h3 data-no-translate>{business.name}</h3>
       <p>
         {service.name} · {employee.firstName} {employee.lastName}
       </p>
