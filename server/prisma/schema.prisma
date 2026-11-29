@@ -33,6 +33,7 @@ enum AppointmentStatus {
 }
 
 model User {
+  waitlist WaitlistEntry[]
   id            String         @id @default(uuid()) @db.Uuid
   email         String         @unique @db.VarChar(254)
   passwordHash  String
@@ -48,6 +49,7 @@ model User {
 }
 
 model Business {
+  waitlist WaitlistEntry[]
   id           String             @id @default(uuid()) @db.Uuid
   ownerId      String             @db.Uuid
   name         String             @db.VarChar(150)
@@ -150,6 +152,7 @@ model EmployeeSchedule {
 }
 
 model Appointment {
+  waitlistOffers WaitlistEntry[] @relation("WaitlistSource")
   id             String            @id @default(uuid()) @db.Uuid
   customerId     String            @db.Uuid
   businessId     String            @db.Uuid
@@ -177,6 +180,27 @@ model Appointment {
   @@index([businessId, startTime])
   @@index([employeeId, businessId])
   @@index([serviceId, businessId])
+}
+
+model WaitlistEntry {
+  id         String    @id @default(uuid()) @db.Uuid
+  customerId String    @db.Uuid
+  businessId String    @db.Uuid
+  employeeId String    @db.Uuid
+  serviceId  String    @db.Uuid
+  date       String
+  status     String    @default("WAITING")
+  sourceId   String?   @db.Uuid
+  expiresAt  DateTime? @db.Timestamptz(3)
+  bookingId  String?   @db.Uuid
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  customer   User      @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  business   Business  @relation(fields: [businessId], references: [id], onDelete: Restrict)
+  source     Appointment? @relation("WaitlistSource", fields: [sourceId], references: [id], onDelete: Restrict)
+
+  @@unique([customerId, businessId, employeeId, serviceId, date], map: "WaitlistEntry_customer_slot_key")
+  @@index([businessId, employeeId, serviceId, date, status, createdAt], map: "WaitlistEntry_queue_idx")
+  @@index([status, expiresAt], map: "WaitlistEntry_expiry_idx")
 }
 
 model Review {

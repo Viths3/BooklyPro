@@ -11,6 +11,7 @@ import {
 import { queryKeys } from '../../lib/query';
 import { appointmentsApi, isUpcoming, statuses, statusLabels } from './api';
 import { AppointmentCard } from './AppointmentCard';
+import { WaitlistPanel } from './WaitlistPanel';
 export function AppointmentsPage() {
   const { session, user } = useAuth();
   const [params, setParams] = useSearchParams();
@@ -40,6 +41,7 @@ export function AppointmentsPage() {
     <>
       <p className="eyebrow">TU AGENDA</p>
       <h1>Mis citas</h1>
+      <WaitlistPanel now={now} />
       <div className="field appointment-filter">
         <label htmlFor="appointment-status">Filtrar por estado</label>
         <select

@@ -32,6 +32,7 @@ const availability = new AvailabilityService(
   new AvailabilityRepository(prisma),
   env.AVAILABILITY_SLOT_INTERVAL_MINUTES,
 );
+const appointments = new AppointmentRepository(prisma);
 const app = createApp(
   checkDatabase,
   {
@@ -42,7 +43,7 @@ const app = createApp(
     ),
     availability: createAvailabilityRouter(availability),
     appointments: createAppointmentRouter(
-      new AppointmentService(new AppointmentRepository(prisma), availability),
+      new AppointmentService(appointments, availability),
       auth,
     ),
     schedules: createScheduleRouter(
@@ -75,6 +76,19 @@ const server = app.listen(env.PORT, '0.0.0.0', () => {
     `BooklyPro API listening on 0.0.0.0:${env.PORT} (${env.NODE_ENV})`,
   );
 });
+let advancingOffers = false;
+const waitlistTimer = setInterval(async () => {
+  if (advancingOffers) return;
+  advancingOffers = true;
+  try {
+    await appointments.advanceExpiredOffers();
+  } catch {
+    console.error('Unable to advance waitlist offers');
+  } finally {
+    advancingOffers = false;
+  }
+}, 15_000);
+waitlistTimer.unref();
 server.on('error', () => {
   console.error('HTTP server failed');
   void prisma.$disconnect().finally(() => process.exit(1));
@@ -84,6 +98,7 @@ let stopping = false;
 function shutdown() {
   if (stopping) return;
   stopping = true;
+  clearInterval(waitlistTimer);
   console.info('Shutting down BooklyPro API');
   const timeout = setTimeout(() => {
     console.error('Graceful shutdown timed out');

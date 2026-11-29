@@ -1052,3 +1052,21 @@ https://github.com/Viths3
 ## CI/CD
 
 Flujo obligatorio por pull requests: feature/* → develop → main. Consulta [CI/CD y protecciones](docs/ci-cd.md).
+
+## Appointment waitlist
+
+Customers join the queue in the booking flow for a selected service, professional, and date. Offers appear in **My appointments**. When an upcoming appointment is cancelled, the first eligible customer has up to 15 minutes to claim the exact time. If the offer expires, the API checks for the next customer on its scheduled pass.
+
+```mermaid
+flowchart LR
+  Queue[Customer joins queue] --> Cancel[Appointment cancelled]
+  Cancel --> Offer[Offer slot in arrival order]
+  Offer -->|Confirm in time| Booking[Create one pending appointment]
+  Offer -->|Offer expires| Next[Offer to next eligible customer]
+```
+
+Cancellation, offer allocation, and booking writes share a PostgreSQL business-row lock. Claiming rechecks schedule and service availability inside the transaction, then stores the booking ID with the claim. A retry returns the existing booking ID. The database appointment overlap constraint remains a second protection against conflicting bookings.
+
+**Demo:** Open [/demo](https://booklypro.up.railway.app/demo) and scroll to **Try the waitlist**. Cancel the sample appointment, simulate expiry, then confirm the next offer. Change languages at any step. The demo uses simulated data.
+
+**Verification:** With local PostgreSQL running, execute `npm run test:integration`. The appointment suite covers queue order, offer expiry, customer authorization, and concurrent claim requests creating a single booking.

@@ -1,6 +1,7 @@
 import { useLanguage, translateText } from '../../lib/locale';
 import { getLocale } from '../../lib/locale';
 import { useState } from 'react';
+import { WaitlistDemo } from './WaitlistDemo';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   demoServices,
@@ -538,6 +539,7 @@ export function DemoPage() {
           )}
         </div>
       )}
+      <WaitlistDemo />
       <div className="demo-end">
         <p>
           Todo es temporal: al recargar se reinicia. Para una reserva real, usa

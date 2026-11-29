@@ -152,6 +152,10 @@ function BookingFlow({
         ...(text ? { notes: text } : {}),
       }),
   });
+  const waitlist = useMutation({
+    mutationFn: (input: Parameters<typeof bookingApi.joinWaitlist>[1]) =>
+      bookingApi.joinWaitlist(session, input),
+  });
   const returnToLogin = () =>
     navigate('/login', {
       state: {
@@ -354,6 +358,28 @@ function BookingFlow({
                 : `Elige hoy o una fecha posterior en ${timeZone}.`
             }
           />
+        )}
+        {visibleStep === 3 && user && employee && dateValid && (
+          <div>
+            <Button
+              type="button"
+              disabled={waitlist.isPending}
+              onClick={() =>
+                waitlist.mutate({
+                  businessId: business.id,
+                  serviceId,
+                  employeeId,
+                  date,
+                })
+              }
+            >
+              Unirme a la lista de espera
+            </Button>
+            {waitlist.isSuccess && (
+              <p role="status">Revisa tus ofertas en Mis citas.</p>
+            )}
+            {waitlist.isError && <ErrorMessage error={waitlist.error} />}
+          </div>
         )}
         {(visibleStep === 3 || visibleStep === 4) &&
           (availability.isPending || availability.isFetching ? (
